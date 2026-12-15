@@ -1,0 +1,73 @@
+{
+ "zones": {
+  "1": "load",
+  "2": "dry",
+  "3": "inj",
+  "4": "clamp",
+  "5": "hyd",
+  "6": "cool",
+  "7": "vac"
+ },
+ "badges": {
+  "load": {
+   "no": 1,
+   "name": "Autoloader",
+   "xy": [
+    606,
+    85
+   ]
+  },
+  "dry": {
+   "no": 2,
+   "name": "Dryer, Dehumidifier",
+   "xy": [
+    968,
+    80
+   ]
+  },
+  "inj": {
+   "no": 3,
+   "name": "Injection Unit (Barrel & Heater)",
+   "xy": [
+    640,
+    276
+   ]
+  },
+  "clamp": {
+   "no": 4,
+   "name": "Clamping & Mold",
+   "xy": [
+    330,
+    100
+   ]
+  },
+  "hyd": {
+   "no": 5,
+   "name": "Hydraulic & Servo",
+   "xy": [
+    650,
+    418
+   ]
+  },
+  "cool": {
+   "no": 6,
+   "name": "Cooling Line",
+   "xy": [
+    436,
+    418
+   ]
+  },
+  "vac": {
+   "no": 7,
+   "name": "Vacuum",
+   "xy": [
+    28,
+    418
+   ]
+  }
+ },
+ "size": [
+  1200,
+  440
+ ]
+}
