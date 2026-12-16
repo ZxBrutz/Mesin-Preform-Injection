@@ -9,6 +9,7 @@ if db.is_shared_operator():
     a.markdown(f"Operator: **{ui.esc(db.my_name())}**")
     if b.button("Bukan saya", width="stretch"):
         db.logout()
+        st.session_state.login_mode = "op"   # langsung ke daftar nama operator
         st.rerun()
 
 try:

@@ -149,7 +149,7 @@ create table public.zones (
 );
 
 insert into public.machines (id, name, cavity, sort) values
-  ('hy300','HY300EcoSys',72,1), ('hy400e','HY400Epioneer',128,2), ('h400e','H400Epioneer',128,3);
+  ('hy300','HY300EcoSys',72,1), ('hy400e','HY400Epioneer',128,2), ('h400e','HY400Epioneer New',128,3);
 
 insert into public.zones (id, no, name, description) values
   ('load',1,'Autoloader','Penghisap material dari dryer atau box ke hopper mesin.'),

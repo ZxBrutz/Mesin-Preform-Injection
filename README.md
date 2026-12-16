@@ -1,7 +1,7 @@
-# PM Mesin Injection — versi 2
+# Monitoring Mesin Injection Preform — Hokkan Deltapack
 
 Aplikasi preventive maintenance (PM) dan laporan kerusakan untuk 3 mesin injection:
-**HY300EcoSys (72 cavity), HY400Epioneer (128 cavity), H400Epioneer (128 cavity).**
+**HY300EcoSys (72 cavity), HY400Epioneer (128 cavity), HY400Epioneer New (128 cavity).**
 
 **Yang baru di versi 2**
 - **Operator tanpa password**: buka aplikasi → **Operator** → ketuk nama. Semua pekerjaan tercatat atas nama itu.
@@ -12,6 +12,12 @@ Aplikasi preventive maintenance (PM) dan laporan kerusakan untuk 3 mesin injecti
   Nama teknisi terisi otomatis. Jadwal berikutnya dihitung otomatis = tanggal dikerjakan + standar hari.
 
 ---
+
+## Logo perusahaan
+
+Simpan file logo resmi Hokkan Deltapack (PNG, latar transparan lebih bagus) dengan nama **`logo.png`** di folder **`assets`**, lalu upload ke GitHub di folder `assets`. Logo tampil di halaman masuk dan di pojok atas setiap halaman. Logo K3: simpan sebagai **`logo_k3.png`** di folder yang sama; tampil di sisi kanan, berseberangan dengan logo perusahaan. Selama file belum ada, yang tampil hanya tulisan nama perusahaan.
+
+Isi kotak **pengingat K3** di halaman awal bisa diubah di `lib/ui.py`, bagian `K3_POINTS` (satu baris = satu poin, tetap di dalam tanda kutip).
 
 ## Langkah singkat
 
@@ -51,6 +57,7 @@ Di **SQL Editor** (ikon `>_`), jalankan satu per satu. Kosongkan editor sebelum 
 | `01_setup.sql` | Wajib | **Menghapus tabel versi 1 beserta data uji coba**, lalu membuat ulang semuanya. Akun login tetap ada. Bila muncul peringatan *destructive operation*, klik **Run this query**. |
 | `02_jadikan_admin.sql` | Wajib | Sebelum Run, ganti `EMAIL-AKUN-ADMIN-ANDA` dengan email akun admin Anda yang sudah ada, dan `Nama Anda` dengan nama login Anda (misalnya `Patrick`). Hasilnya: nama Anda berperan **admin**. |
 | `05_tambah_pengguna.sql` | Opsional | Menambah akun **admin** lain sekaligus (nama + password). |
+| `07_nama_mesin.sql` | Wajib bila 01 sudah dijalankan sebelumnya | Mengganti nama mesin ketiga menjadi **HY400Epioneer New**. |
 | `06_operator_tanpa_password.sql` | Wajib | Membuat daftar nama operator dan **satu akun operator bersama**. Sebelum Run, ganti `GANTI-PASSWORD-LAPANGAN` dengan password rahasia minimal 8 karakter. Password yang sama nanti ditulis di Secrets Streamlit. Akun operator dari 05 (bila ada) otomatis dipindah menjadi nama di daftar. |
 | `03_data_contoh.sql` | Opsional | Contoh daftar part, daftar PM, dan riwayat untuk simulasi. |
 | `04_hapus_data_contoh.sql` | Nanti | Menghapus semua data contoh sebelum dipakai sungguhan. Data yang Anda isi sendiri tidak ikut terhapus. |
@@ -113,7 +120,7 @@ Ketik nama part di baris kosong paling bawah tabel → **Simpan daftar part**.
 
 Klik **Simpan daftar PM**. Kolom *Jatuh tempo* langsung terisi.
 
-**c. Salin ke mesin lain** — tab **Salin ke mesin lain**: pilih mesin tujuan (misalnya H400Epioneer yang sejenis dengan HY400Epioneer), pilih *Hanya area ini* atau *Semua area* → **Salin sekarang**.
+**c. Salin ke mesin lain** — tab **Salin ke mesin lain**: pilih mesin tujuan (misalnya HY400Epioneer New yang sejenis dengan HY400Epioneer), pilih *Hanya area ini* atau *Semua area* → **Salin sekarang**.
 
 **d. Nama operator** — menu **Pengguna → Nama operator**: ketik nama di baris kosong → **Simpan nama operator**. Tidak perlu password.
 Admin lain (dengan password) ditambah di tab **Akun admin**.

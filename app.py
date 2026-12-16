@@ -1,4 +1,4 @@
-"""PM Mesin Injection v2 — login dengan nama + password.
+"""Monitoring Mesin Injection Preform — Hokkan Deltapack.
 
 Jalankan:  streamlit run app.py
 """
@@ -6,8 +6,9 @@ import streamlit as st
 
 from lib import db, ui
 
-st.set_page_config(page_title="PM Mesin Injection", page_icon=":material/build:", layout="wide")
+st.set_page_config(page_title="Monitoring Mesin Injection Preform", page_icon=":material/precision_manufacturing:", layout="wide")
 ui.inject_css()
+ui.brand_logo()
 
 try:
     has_secrets = "supabase" in st.secrets
@@ -62,12 +63,27 @@ def admin_login() -> None:
 
 
 def login_page() -> None:
-    st.title("PM Mesin Injection")
-    mode = st.segmented_control("Masuk sebagai", ["Operator", "Admin"], default="Operator", key="login_mode") or "Operator"
-    if mode == "Operator":
-        operator_login()
-    else:
-        admin_login()
+    mode = st.session_state.get("login_mode")
+    ui.brand_header(big=True, subtitle="Hokkan Deltapack · Preventive & corrective maintenance")
+    if mode is None:
+        ui.landing_intro()
+        st.markdown("<div style='text-align:center;font-weight:700;font-size:18px;margin:10px 0'>Masuk sebagai</div>",
+                    unsafe_allow_html=True)
+        a, b = st.columns(2)
+        if a.button("Operator  ·  ketuk nama Anda, tanpa password", type="primary", width="stretch"):
+            st.session_state.login_mode = "op"
+            st.rerun()
+        if b.button("Admin  ·  nama + password", width="stretch"):
+            st.session_state.login_mode = "admin"
+            st.rerun()
+        ui.footer(show_machines=True)
+        return
+    if st.button("← Kembali ke halaman awal"):
+        st.session_state.login_mode = None
+        st.rerun()
+    st.markdown(f"#### Masuk sebagai {'Operator' if mode == 'op' else 'Admin'}")
+    operator_login() if mode == "op" else admin_login()
+    ui.footer()
 
 
 if not db.profile():
@@ -101,4 +117,6 @@ with st.sidebar:
         db.logout()
         st.rerun()
 
+ui.brand_header()
 st.navigation(nav, position="top").run()
+ui.footer()
