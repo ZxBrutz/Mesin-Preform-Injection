@@ -8,7 +8,6 @@ from lib import db, ui
 
 st.set_page_config(page_title="Monitoring Mesin Injection Preform", page_icon=":material/precision_manufacturing:", layout="wide")
 ui.inject_css()
-ui.brand_logo()
 
 try:
     has_secrets = "supabase" in st.secrets

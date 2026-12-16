@@ -14,7 +14,7 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 CSS = """
 <style>
-.block-container{padding-top:1.4rem;max-width:1180px}
+.block-container{padding-top:4.6rem;max-width:1180px}
 div.stButton>button{min-height:48px;font-weight:600;font-size:16px}
 .bdg{display:inline-block;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
 .mut{color:#6b665f;font-size:14px}
@@ -24,7 +24,7 @@ div.stButton>button{min-height:48px;font-weight:600;font-size:16px}
 .brand-t{flex:1;min-width:0;text-align:center;line-height:1.12}
 .brand-h{font-weight:800;font-size:24px}.brand-h.big{font-size:32px}.brand-s{color:#6b665f;font-size:14px;margin-top:3px}
 .land-date{text-align:center;color:#6b665f;font-size:14px;margin:12px 0 6px}
-.k3{border:2px solid #2e7d32;background:#eef7ee;border-radius:12px;padding:12px 16px;margin:12px 0 8px}
+.k3{border:2px solid #2e7d32;background:#eef7ee;color:#1d2b1d;border-radius:12px;padding:12px 16px;margin:12px 0 8px}
 .k3 b{color:#1f5f22}.k3 ul{margin:6px 0 0;padding-left:20px;line-height:1.5}
 .ft-m{text-align:center;color:#8a857e;font-size:12px;margin-top:18px}
 .ft{text-align:center;color:#6b665f;font-size:13px;font-weight:600;border-top:1px solid #e4e0da;margin-top:14px;padding-top:12px}
@@ -92,12 +92,8 @@ def today_text() -> str:
 
 
 def landing_intro() -> None:
-    """Bagian atas halaman awal: tanggal, gambar mesin, pengingat K3."""
+    """Bagian atas halaman awal: tanggal dan pengingat K3."""
     st.markdown(f"<div class='land-date'>{today_text()}</div>", unsafe_allow_html=True)
-    try:
-        st.image(str(ASSETS / "machine_base.png"), width="stretch")
-    except Exception:
-        pass
     items = "".join(f"<li>{esc(p)}</li>" for p in K3_POINTS)
     st.markdown(f"<div class='k3'><b>Utamakan K3 sebelum bekerja</b><ul>{items}</ul></div>", unsafe_allow_html=True)
 
