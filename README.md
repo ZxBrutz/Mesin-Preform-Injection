@@ -58,6 +58,7 @@ Di **SQL Editor** (ikon `>_`), jalankan satu per satu. Kosongkan editor sebelum 
 | `02_jadikan_admin.sql` | Wajib | Sebelum Run, ganti `EMAIL-AKUN-ADMIN-ANDA` dengan email akun admin Anda yang sudah ada, dan `Nama Anda` dengan nama login Anda (misalnya `Patrick`). Hasilnya: nama Anda berperan **admin**. |
 | `05_tambah_pengguna.sql` | Opsional | Menambah akun **admin** lain sekaligus (nama + password). |
 | `07_nama_mesin.sql` | Wajib bila 01 sudah dijalankan sebelumnya | Mengganti nama mesin ketiga menjadi **HY400Epioneer New**. |
+| `08_sekali_sehari.sql` | Wajib | Satu pekerjaan PM hanya boleh tercatat sekali per hari; tombol Kerjakan muncul lagi besok. |
 | `06_operator_tanpa_password.sql` | Wajib | Membuat daftar nama operator dan **satu akun operator bersama**. Sebelum Run, ganti `GANTI-PASSWORD-LAPANGAN` dengan password rahasia minimal 8 karakter. Password yang sama nanti ditulis di Secrets Streamlit. Akun operator dari 05 (bila ada) otomatis dipindah menjadi nama di daftar. |
 | `03_data_contoh.sql` | Opsional | Contoh daftar part, daftar PM, dan riwayat untuk simulasi. |
 | `04_hapus_data_contoh.sql` | Nanti | Menghapus semua data contoh sebelum dipakai sungguhan. Data yang Anda isi sendiri tidak ikut terhapus. |
@@ -135,6 +136,7 @@ Admin lain (dengan password) ditambah di tab **Akun admin**.
 | Wajib saat PM | Foto sebelum dan sesudah; sparepart bila hasil *Diganti*; catatan bila *Perlu tindak lanjut* |
 | Perlu tindak lanjut | Otomatis membuat laporan kerusakan |
 | Tanggal dikerjakan | Tidak boleh setelah hari ini atau sebelum PM terakhir pekerjaan yang sama |
+| Sekali per hari | Pekerjaan yang sudah dikerjakan hari ini tampil *Selesai hari ini · oleh (nama)* dan tidak bisa dikerjakan lagi sampai besok |
 
 ---
 

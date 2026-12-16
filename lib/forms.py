@@ -20,6 +20,9 @@ def _preview(col, f) -> None:
 @st.dialog("Kerjakan PM", width="large")
 def pm_dialog(row: dict) -> None:
     """row = satu baris dari view pm_schedule."""
+    if row.get("done_today"):
+        st.info(f"Pekerjaan ini sudah dikerjakan hari ini oleh {row.get('last_tech') or '-'}. Bisa dikerjakan lagi besok.")
+        return
     st.markdown(
         f"**{ui.esc(row['item_name'])}**  \n"
         f"{ui.esc(row['machine_name'])} · {row['zone_no']}. {ui.esc(row['zone_name'])}"

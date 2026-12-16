@@ -70,8 +70,12 @@ def pm_card(r: dict, key: str) -> None:
             with a.expander("Checklist"):
                 for c in r["checklist"]:
                     st.markdown(f"- {ui.esc(c)}")
-        if db.can_write() and b.button("Kerjakan", key=key, width="stretch",
-                                       type="primary" if r["status"] in logic.NEEDS_WORK else "secondary"):
+        if r.get("done_today"):
+            # sudah dikerjakan hari ini: tombol baru muncul lagi besok
+            b.markdown(f"<div style='text-align:center'>{ui.badge('Aman', 'Selesai hari ini')}"
+                       f"<div class='mut'>oleh {ui.esc(r.get('last_tech'))}</div></div>", unsafe_allow_html=True)
+        elif db.can_write() and b.button("Kerjakan", key=key, width="stretch",
+                                         type="primary" if r["status"] in logic.NEEDS_WORK else "secondary"):
             forms.pm_dialog(r)
 
 
